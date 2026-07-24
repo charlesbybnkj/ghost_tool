@@ -16,7 +16,7 @@ def render_messages():
             with st.chat_message("ai"):
                  formatted_text = format_ai_response(ai_steps) if isinstance(ai_steps, list) else ai_steps
                 
-                if isinstance(formatted_text, str): 
+                if isinstance(formatted_text, str):  <-- This line must be indented!
                      st.write(formatted_text.split("<br><br>")) 
 
 # User Input Section
