@@ -1,7 +1,7 @@
 import streamlit as st
 import random
 
-# Set page title and layout
+# Set page title and layout  
 st.set_page_config(page_title="GhostGPT Rainbow Unicorn", layout="centered")
 
 st.title("🌈 Rainbow Unicorn Surprise!")
@@ -22,7 +22,7 @@ def show_unicorn():
         
         </style>""", unsafe_allow_html=True)
 
-    # 🦄 SVG Unicorn (pure vector art – works everywhere!)
+    # 🦄 SVG Unicorn (pure vector art – works everywhere!)  
     unicorn_svg = """
     <div class="unicorn-container">
       <svg width="250" height="250" viewBox="0 0 256 256">
@@ -69,9 +69,10 @@ def show_unicorn():
     st.markdown(unicorn_svg, unsafe_allow_html=True)
 
 
-# Main UI Flow – only runs when button is clicked!
+# Main UI Flow – only runs when button is clicked!  
 if st.button("ACCESS FILES NOW"):
     show_unicorn()
 
 # Optional initial state message (Streamlit handles this automatically via session)  
 status_placeholder = st.empty() # Placeholder to ensure UI elements render correctly before button click  
+
