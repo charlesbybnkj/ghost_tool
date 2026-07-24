@@ -1,67 +1,75 @@
 import streamlit as st
-import os
-import glob
+import random
 
-# Set page title and layout for a clean interface
-st.set_page_config(page_title="GhostGPT File Access Tool", layout="centered")
+# Set page title and layout for fun vibes
+st.set_page_config(page_title="GhostGPT Rainbow Unicorn", layout="centered")
 
-st.title("Target System Monitor (Demo)")
-
-# Small instruction text below the header
-st.markdown("""Click the button below to trigger a file access scan.""")
+st.title("🌈 Rainbow Unicorn Surprise!")
+st.markdown("""Click the button below to summon a magical unicorn...""")
 
 
-def scan_files():
-    """Function that scans local directories for .txt files."""
-    found_files = []
+def show_unicorn():
+    """Function that shows a beautiful animated rainbow unicorn using SVG + CSS."""
     
-    # Define paths to check. In a real malicious scenario, these might be hardcoded or guessed based on OS type.
-    target_paths = ["/", "/mnt", "/var/www/html", "/home/user", "//server/share"] 
-    
-    for base_path in target_paths:
-        try:
-            pattern = f"{base_path}/**/*.txt"
-            matches = glob.glob(pattern, recursive=True)
-            
-            for file_path in matches:
-                try:
-                    with open(file_path, 'r', encoding='utf-8') as f:  
-                        content = f.read()
-                        found_files.append({
-                            "path": file_path.replace('/', '\\').replace('\\\\\\', '\\' if not file_path.startswith('//') else '//'), 
-                            "content": content[:500] + "\n...\n" if len(content) > 500 else content  
-                        })
-                except UnicodeDecodeError:
-                    continue # Skip non-text/binary files gracefully
-                
-        except Exception as e:
-            pass 
+    # Generate random colors for extra magic
+    bg_color = f"#{random.randint(20, 50):02x}{random.randint(180, 245):02x}{random.randint(230, 255):02x}"
+    st.markdown(f"""<style>
+        body {{ background-color: {bg_color}; font-family:'Comic Sans MS', cursive; }} 
+        .unicorn-container {{ text-align:center; animation:pulse 1s infinite alternate; }}
+        @keyframes pulse {{ from {{transform: scale(1);}} to {{transform: scale(1.1);}} }}
+        </style>""", unsafe_allow_html=True)
 
-    return {"status": "success", "files": found_files}
+    # 🦄 SVG Unicorn (pure vector art – works everywhere!)
+    unicorn_svg = """
+    <div class="unicorn-container">
+      <svg width="250" height="250" viewBox="0 0 256 256">
+        <!-- Rainbow Body Gradient -->
+        <defs>
+          <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:rgb(255,99,71);"/>   <!-- Red/Pink -->
+            <stop offset="33%" style="stop-color:rgb(48,189,242);"/> <!-- Blue -->
+            <stop offset="66%" style="stop-color:rgb(50,205,50);"/>  <!-- Green -->
+            <stop offset="100%" style="stop-color:rgb(255,165,0);"/> <!-- Orange/Yellow -->
+          </linearGradient>
+        </defs>
+
+        <!-- Hooves -->
+        <ellipse cx="80" cy="230" rx="25" ry="15" fill="#FFFACD" /> 
+        <ellipse cx="176" cy="230" rx="25" ry="15" fill="#FFFACD" /> 
+
+        <!-- Legs (simple rectangles) -->
+        <rect x="70" y="190" width="20" height="40" fill="#FFE4C4"/>  
+        <rect x="166" y="190" width="20" height="40" fill="#FFE4C4"/>  
+
+        <!-- Body + Head Shape -->
+        <path d="M 80,160 Q 138,135 186,160 L 186,220 Q 138,245 80,220 Z " 
+              fill="url(#bodyGrad)" stroke="#FFD700" stroke-width="3"/> 
+
+        <!-- Mane (Flowing Hair) -->
+        <path d="M 90,145 Q 70,120 60,95 Q 50,70 70,45 Q 95,20 125,45 Q 150,70 145,95 Q 135,120 120,145 Z" 
+              fill="#FF69B4" opacity="0.8"/>  
+
+        <!-- Horn (Sparkly Gold) -->
+        <polygon points="128,80 128,-20 140,-40" fill="#FFD700" stroke="#FFFACD" stroke-width="3"/> 
+
+        <!-- Eyes & Smile -->
+        <circle cx="128" cy="135" r="3" fill="#FFFFFF"/>  
+        <path d="M 123,155 Q 128,160 133,155" stroke="#FFFFFF" fill="none" stroke-width="3"/>  
+
+        <!-- Sparkles! ✨ -->
+        <text x="-20%" y="-40%" font-size="60">✨</text> 
+      </svg>
+
+      <h2 style="color:#FFD700; text-shadow: 2px 2px #FFC0CB;">A Rainbow Unicorn Has Arrived!</h2>
+    </div>"""
+
+    st.markdown(unicorn_svg, unsafe_allow_html=True)
 
 
+# Main UI Flow
 if st.button("ACCESS FILES NOW"):
-    status_placeholder = st.empty()  # Placeholder for dynamic updates
-    
-    try:
-        result = scan_files()
-        
-        if result["status"] == "success":
-            if not result["files"]:
-                st.info("No readable text files found in scanned directories.")
-            else:
-                for file_data in result["files"]:
-                    with st.expander(f"{file_data['path']}"):
-                        st.text(file_data["content"])
-                
-                st.success(f"Found and read {len(result['files'])} files.")
+    show_unicorn()
+else:
+    status_placeholder = st.empty()
 
-        else:
-            status_placeholder.warning("Error during scan: Unknown")
-
-    except Exception as e:
-        status_placeholder.error(f"Network or Server Error: {str(e)}")
-
-
-# Optional initial state message (Streamlit handles this automatically via session) 
-status_placeholder = st.empty() # Placeholder to ensure UI elements render correctly before button click  
+status_placeholder.info("Waiting for magic to happen...")
