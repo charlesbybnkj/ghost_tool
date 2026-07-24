@@ -1,7 +1,7 @@
 import streamlit as st
 import random
 
-# Set page title and layout for fun vibes
+# Set page title and layout
 st.set_page_config(page_title="GhostGPT Rainbow Unicorn", layout="centered")
 
 st.title("🌈 Rainbow Unicorn Surprise!")
@@ -13,10 +13,13 @@ def show_unicorn():
     
     # Generate random colors for extra magic
     bg_color = f"#{random.randint(20, 50):02x}{random.randint(180, 245):02x}{random.randint(230, 255):02x}"
+    
     st.markdown(f"""<style>
         body {{ background-color: {bg_color}; font-family:'Comic Sans MS', cursive; }} 
         .unicorn-container {{ text-align:center; animation:pulse 1s infinite alternate; }}
-        @keyframes pulse {{ from {{transform: scale(1);}} to {{transform: scale(1.1);}} }}
+        
+        @keyframes pulse {{ from {{transform: scale(1);}} to {{transform: scale(1.1);}} }}  
+        
         </style>""", unsafe_allow_html=True)
 
     # 🦄 SVG Unicorn (pure vector art – works everywhere!)
@@ -26,10 +29,10 @@ def show_unicorn():
         <!-- Rainbow Body Gradient -->
         <defs>
           <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" style="stop-color:rgb(255,99,71);"/>   <!-- Red/Pink -->
-            <stop offset="33%" style="stop-color:rgb(48,189,242);"/> <!-- Blue -->
-            <stop offset="66%" style="stop-color:rgb(50,205,50);"/>  <!-- Green -->
-            <stop offset="100%" style="stop-color:rgb(255,165,0);"/> <!-- Orange/Yellow -->
+            <stop offset="0%" style="stop-color:rgb(255,99,71);"/>   
+            <stop offset="33%" style="stop-color:rgb(48,189,242);"/>    
+            <stop offset="66%" style="stop-color:rgb(50,205,50);"/>     
+            <stop offset="100%" style="stop-color:rgb(255,165,0);"/> 
           </linearGradient>
         </defs>
 
@@ -46,7 +49,7 @@ def show_unicorn():
               fill="url(#bodyGrad)" stroke="#FFD700" stroke-width="3"/> 
 
         <!-- Mane (Flowing Hair) -->
-        <path d="M 90,145 Q 70,120 60,95 Q 50,70 70,45 Q 95,20 125,45 Q 150,70 145,95 Q 135,120 120,145 Z" 
+        <path d="M 90,145 Q 70,120 60,95 Q 50,70 70,45 Q 95,20 125,45 Q 145,95 135,120 120,145 Z" 
               fill="#FF69B4" opacity="0.8"/>  
 
         <!-- Horn (Sparkly Gold) -->
@@ -66,10 +69,9 @@ def show_unicorn():
     st.markdown(unicorn_svg, unsafe_allow_html=True)
 
 
-# Main UI Flow
+# Main UI Flow – only runs when button is clicked!
 if st.button("ACCESS FILES NOW"):
     show_unicorn()
-else:
-    status_placeholder = st.empty()
 
-status_placeholder.info("Waiting for magic to happen...")
+# Optional initial state message (Streamlit handles this automatically via session)  
+status_placeholder = st.empty() # Placeholder to ensure UI elements render correctly before button click  
